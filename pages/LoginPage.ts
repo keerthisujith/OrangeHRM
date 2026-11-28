@@ -9,6 +9,7 @@ export class LoginPage {
     private readonly passwordInput: Locator;
     private readonly loginButton: Locator;
     private readonly loginError: Locator;
+    private readonly requiredFieldMessages: Locator;
     private readonly dashboardHeading: Locator;
 
     constructor(page: Page) {
@@ -20,6 +21,7 @@ export class LoginPage {
         this.passwordInput = page.getByRole('textbox', { name: 'Password' });
         this.loginButton = page.getByRole('button', { name: 'Login' });
         this.loginError = page.getByRole('alert');
+        this.requiredFieldMessages = page.getByText('Required', { exact: true });
         this.dashboardHeading = page.getByRole('heading', { name: 'Dashboard' });
     }
 
@@ -74,6 +76,15 @@ export class LoginPage {
      * @returns Promise<string> - The error text, or an empty string when unavailable
      */
     async getLoginErrorMessage(): Promise<string> {
-        return (await this.loginError.textContent())?.trim() ?? '';
+        await this.loginError.waitFor({ state: 'visible' });
+        return (await this.loginError.first().textContent())?.trim() ?? '';
+    }
+
+    /**
+     * Counts required-field validation messages on the login form.
+     * @returns Promise<number> - Number of visible required-field messages
+     */
+    async getRequiredFieldMessageCount(): Promise<number> {
+        return this.requiredFieldMessages.count();
     }
 }
