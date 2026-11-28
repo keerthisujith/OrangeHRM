@@ -6,7 +6,7 @@ export class Helper {
       const password = process.env.APP_PASSWORD ;
 
       if (!username || !password) {
-        throw new Error("APP_USERNAME and APP_PASSWORD must be configured in .env");
+        throw new Error("APP_USERNAME and APP_PASSWORD must be configured. ");
       }
 
       return { username, password };
