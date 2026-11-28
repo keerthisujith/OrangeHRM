@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/pageFixtures';
 import { Helper } from '../../utils/helper';
 
 test('Valid administrator login reaches the Dashboard @master @sanity @regression @web', async ({ loginPage }) => {
-    const { email: username, password } = Helper.getLoginDetails();
+    const { username, password } = Helper.getLoginDetails();
 
     await test.step('1) Open the application and verify the login page', async () => {
         expect(await loginPage.isLoginPageExists()).toBeTruthy();
