@@ -1,14 +1,9 @@
 export class Helper {
-  
+
   static getLoginDetails() {
-    
-      const username = process.env.APP_USERNAME ;
-      const password = process.env.APP_PASSWORD ;
+    const username = process.env.APP_USERNAME;
+    const password = process.env.APP_PASSWORD;
 
-      if (!username || !password) {
-        throw new Error("APP_USERNAME and APP_PASSWORD must be configured. ");
-      }
-
-      return { username, password };
+    return { username, password };
   }
 }
