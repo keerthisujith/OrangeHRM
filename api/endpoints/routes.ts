@@ -11,7 +11,7 @@ export const Routes = {
     DELETE_BOOKING: '/booking/{id}',
 
     // Authentication
-    CREATE_TOKEN: '/auth',
+    AUTH_LOGIN: '/auth',
 
     // Health Check
     PING: '/ping',
